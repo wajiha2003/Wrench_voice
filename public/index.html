@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>WrenchVoice — hands-free shop assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --accent: #ff7a1a;
+    --accent-dim: #7a3d0f;
+    --text: #e9ebef;
+    --dim: #9aa0ab;
+    --ok: #35c46a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+  }
+  .wrap { max-width: 640px; width: 100%; }
+  h1 { font-size: 1.4rem; margin-bottom: 2px; }
+  .sub { color: var(--dim); font-size: 0.9rem; margin-bottom: 20px; }
+  .mic-area { display: flex; flex-direction: column; align-items: center; margin: 28px 0; }
+  #micBtn {
+    width: 120px; height: 120px; border-radius: 50%;
+    border: 3px solid var(--accent);
+    background: radial-gradient(circle at 30% 30%, #2a1408, var(--panel));
+    color: var(--accent);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  #micBtn.listening {
+    box-shadow: 0 0 0 8px rgba(255,122,26,0.15), 0 0 0 16px rgba(255,122,26,0.08);
+    transform: scale(1.05);
+  }
+  #status { margin-top: 12px; color: var(--dim); font-size: 0.9rem; min-height: 1.2em; }
+  .panel {
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-top: 14px;
+  }
+  .panel h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); margin: 0 0 10px; }
+  .turn { margin-bottom: 10px; line-height: 1.4; }
+  .turn .who { color: var(--accent); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+  .workorder-item { border-left: 2px solid var(--ok); padding-left: 10px; margin-bottom: 8px; font-size: 0.92rem; }
+  .workorder-item .ts { color: var(--dim); font-size: 0.75rem; }
+  .hint { font-size: 0.85rem; color: var(--dim); margin-top: 6px; }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .examples button {
+    background: #1f232c; border: 1px solid #2b3040; color: var(--text);
+    border-radius: 20px; padding: 6px 12px; font-size: 0.8rem; cursor: pointer;
+  }
+  .examples button:hover { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔧 WrenchVoice</h1>
+  <div class="sub">Hands-free spec lookup &amp; ticket notes for auto technicians. Tap the mic, talk, keep working.</div>
+
+  <div class="mic-area">
+    <button id="micBtn">🎙️</button>
+    <div id="status">Tap to talk</div>
+  </div>
+
+  <div class="examples">
+    <button data-q="What's the torque spec for oil pan bolts on a 2019 Ford F-150?">Try: oil pan spec</button>
+    <button data-q="Log that the serpentine belt was cracked and needs replacing">Try: log a note</button>
+    <button data-q="What's the oil capacity for a Honda Civic?">Try: oil capacity</button>
+    <button data-q="What's the coolant capacity on a Jeep Wrangler?">Try: coolant capacity</button>
+    <button data-q="Any known issues with the Nissan Altima?">Try: known issue</button>
+    <button data-q="What transmission fluid does a Subaru Outback take?">Try: transmission fluid</button>
+    <button data-q="What's the differential fluid spec for a Jeep Wrangler?">Try: differential fluid</button>
+  </div>
+
+  <div class="panel">
+    <h2>Conversation</h2>
+    <div id="conversation"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Work order log (this shop, all sessions)</h2>
+    <div id="workorders"><div class="hint">No notes logged yet.</div></div>
+  </div>
+</div>
+
+<script>
+const sessionId = "session-" + Math.random().toString(36).slice(2, 10);
+const micBtn = document.getElementById("micBtn");
+const statusEl = document.getElementById("status");
+const conversationEl = document.getElementById("conversation");
+const workordersEl = document.getElementById("workorders");
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+} else {
+  statusEl.textContent = "Speech recognition not supported in this browser — try Chrome.";
+}
+
+function addTurn(who, text) {
+  const div = document.createElement("div");
+  div.className = "turn";
+  div.innerHTML = `<div class="who">${who}</div><div>${text}</div>`;
+  conversationEl.appendChild(div);
+  conversationEl.scrollTop = conversationEl.scrollHeight;
+}
+
+function speak(text) {
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = 1.02;
+  window.speechSynthesis.speak(utter);
+}
+
+async function sendTranscript(transcript) {
+  addTurn("Technician", transcript);
+  statusEl.textContent = "Thinking…";
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ transcript, sessionId }),
+    });
+    const data = await res.json();
+    if (data.error) {
+      addTurn("WrenchVoice", "Error: " + data.error);
+      statusEl.textContent = "Error — see conversation panel";
+      return;
+    }
+    addTurn("WrenchVoice", data.reply);
+    speak(data.reply);
+    statusEl.textContent = "Tap to talk";
+    refreshWorkorders();
+  } catch (e) {
+    addTurn("WrenchVoice", "Connection error: " + e.message);
+    statusEl.textContent = "Tap to talk";
+  }
+}
+
+async function refreshWorkorders() {
+  const res = await fetch("/api/workorders");
+  const items = await res.json();
+  if (!items.length) {
+    workordersEl.innerHTML = '<div class="hint">No notes logged yet.</div>';
+    return;
+  }
+  workordersEl.innerHTML = items
+    .slice()
+    .reverse()
+    .map(
+      (i) =>
+        `<div class="workorder-item"><div>${i.note}</div><div class="ts">${new Date(
+          i.timestamp
+        ).toLocaleString()}</div></div>`
+    )
+    .join("");
+}
+
+micBtn.addEventListener("click", () => {
+  if (!recognition) return;
+  micBtn.classList.add("listening");
+  statusEl.textContent = "Listening…";
+  recognition.start();
+});
+
+if (recognition) {
+  recognition.onresult = (e) => {
+    const transcript = e.results[0][0].transcript;
+    sendTranscript(transcript);
+  };
+  recognition.onerror = (e) => {
+    statusEl.textContent = "Mic error: " + e.error;
+    micBtn.classList.remove("listening");
+  };
+  recognition.onend = () => {
+    micBtn.classList.remove("listening");
+  };
+}
+
+document.querySelectorAll(".examples button").forEach((btn) => {
+  btn.addEventListener("click", () => sendTranscript(btn.dataset.q));
+});
+
+refreshWorkorders();
+</script>
+</body>
+</html>

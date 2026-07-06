@@ -1,0 +1,144 @@
+{
+  "specs": [
+    {
+      "make": "Ford",
+      "model": "F-150",
+      "years": "2015-2020",
+      "engine": "3.5L EcoBoost",
+      "items": {
+        "oil_pan_bolts": "18 ft-lb, torque in a star pattern",
+        "oil_capacity": "6.0 quarts with filter, 5W-30 synthetic",
+        "lug_nuts": "150 ft-lb",
+        "spark_plugs": "15 ft-lb, gap 0.028 in",
+        "cabin_air_filter_location": "behind the glovebox, remove glovebox stops to drop it down",
+        "brake_pad_min_thickness": "2mm minimum, 3mm is the recommended replacement point",
+        "coolant_capacity": "17.2 quarts, Motorcraft orange gold spec",
+        "battery_spec": "H7 group size, 850 CCA",
+        "transmission_fluid": "10-speed, Mercon ULV, 12.5 quarts total fill",
+        "known_issue": "turbo wastegate rattle on cold start, common but usually not urgent",
+        "timing_component": "timing chain, not a belt, no scheduled replacement interval"
+      }
+    },
+    {
+      "make": "Toyota",
+      "model": "Camry",
+      "years": "2018-2023",
+      "engine": "2.5L 4-cylinder",
+      "items": {
+        "oil_pan_bolts": "9 ft-lb, do not overtighten, aluminum pan",
+        "oil_capacity": "4.8 quarts with filter, 0W-16 or 0W-20 synthetic",
+        "lug_nuts": "76 ft-lb",
+        "spark_plugs": "13 ft-lb, gap 0.043 in",
+        "serpentine_belt": "single belt, tensioner is self-adjusting, no manual spec",
+        "brake_pad_min_thickness": "1.5mm minimum, replace at 3mm",
+        "coolant_capacity": "6.5 quarts, Toyota Super Long Life pink coolant",
+        "battery_spec": "Group 35, 500-600 CCA depending on trim",
+        "transmission_fluid": "8-speed automatic, Toyota WS fluid, sealed for life but 60k mile change recommended",
+        "timing_component": "timing chain, no scheduled replacement interval"
+      }
+    },
+    {
+      "make": "Honda",
+      "model": "Civic",
+      "years": "2016-2021",
+      "engine": "1.5L Turbo",
+      "items": {
+        "oil_pan_bolts": "29 ft-lb",
+        "oil_capacity": "3.7 quarts with filter, 0W-20 synthetic",
+        "lug_nuts": "80 ft-lb",
+        "spark_plugs": "13 ft-lb, gap 0.033 in",
+        "known_issue": "oil dilution in cold climates below 20F, check dipstick for fuel smell",
+        "brake_pad_min_thickness": "1.6mm minimum, replace at 3mm",
+        "coolant_capacity": "4.5 quarts, Honda Type 2 blue coolant",
+        "battery_spec": "Group 51R, 410 CCA",
+        "transmission_fluid": "CVT, Honda HCF-2 fluid only, do not substitute",
+        "timing_component": "timing chain, no scheduled replacement interval"
+      }
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Silverado 1500",
+      "years": "2019-2023",
+      "engine": "5.3L V8",
+      "items": {
+        "oil_pan_bolts": "18 ft-lb",
+        "oil_capacity": "8.0 quarts with filter, dexos 0W-20",
+        "lug_nuts": "140 ft-lb",
+        "spark_plugs": "13 ft-lb",
+        "afm_note": "Active Fuel Management lifter failures are common past 100k miles, listen for tick on cold start",
+        "brake_pad_min_thickness": "2mm minimum, 3mm recommended replacement",
+        "coolant_capacity": "14.5 quarts, Dex-Cool orange",
+        "battery_spec": "Group 48, 760 CCA",
+        "transmission_fluid": "8-speed automatic, Dexron HP fluid, 45k mile service interval under heavy use",
+        "timing_component": "timing chain, no scheduled replacement interval"
+      }
+    },
+    {
+      "make": "Subaru",
+      "model": "Outback",
+      "years": "2020-2024",
+      "engine": "2.5L Flat-4",
+      "items": {
+        "oil_pan_bolts": "29 ft-lb",
+        "oil_capacity": "5.1 quarts with filter, 0W-20 synthetic",
+        "lug_nuts": "89 ft-lb",
+        "spark_plugs": "18 ft-lb",
+        "known_issue": "head gasket issues were common on older EJ25 engines, this FB25 generation is much improved",
+        "coolant_capacity": "8.4 quarts, Subaru Super Coolant blue-green",
+        "battery_spec": "Group 35, 535 CCA",
+        "transmission_fluid": "CVT, Subaru High Torque CVT Fluid, do not substitute",
+        "timing_component": "timing chain, no scheduled replacement interval"
+      }
+    },
+    {
+      "make": "Jeep",
+      "model": "Wrangler",
+      "years": "2018-2023",
+      "engine": "3.6L Pentastar V6",
+      "items": {
+        "oil_pan_bolts": "105 in-lb, note this one is inch-pounds not foot-pounds",
+        "oil_capacity": "5.0 quarts with filter, 0W-20 synthetic",
+        "lug_nuts": "130 ft-lb",
+        "spark_plugs": "13 ft-lb, gap 0.048 in",
+        "known_issue": "death wobble in the front end at speed, check track bar and tie rods first",
+        "coolant_capacity": "11.4 quarts, HOAT orange-yellow coolant",
+        "battery_spec": "Group 48, 700 CCA",
+        "transmission_fluid": "8-speed automatic, ZF Lifeguard 8 fluid, 60k mile service interval",
+        "differential_fluid": "75W-140 synthetic gear oil, front and rear, check for locker fluid additive on Rubicon trim"
+      }
+    },
+    {
+      "make": "Ram",
+      "model": "1500",
+      "years": "2019-2024",
+      "engine": "5.7L HEMI V8",
+      "items": {
+        "oil_pan_bolts": "18 ft-lb",
+        "oil_capacity": "7.0 quarts with filter, 5W-20 synthetic",
+        "lug_nuts": "130 ft-lb",
+        "spark_plugs": "13 ft-lb",
+        "known_issue": "Multi-Displacement System lifter tick, similar to GM AFM, listen on cold start",
+        "coolant_capacity": "16.9 quarts, HOAT orange-yellow coolant",
+        "battery_spec": "Group 48, 760 CCA, some trims run dual batteries with eTorque",
+        "transmission_fluid": "8-speed automatic, ZF Lifeguard 8 fluid",
+        "timing_component": "timing chain, no scheduled replacement interval"
+      }
+    },
+    {
+      "make": "Nissan",
+      "model": "Altima",
+      "years": "2019-2023",
+      "engine": "2.5L 4-cylinder",
+      "items": {
+        "oil_pan_bolts": "13 ft-lb, aluminum pan, do not overtighten",
+        "oil_capacity": "4.9 quarts with filter, 0W-20 synthetic",
+        "lug_nuts": "80 ft-lb",
+        "spark_plugs": "16 ft-lb",
+        "known_issue": "CVT shudder and overheating under hard acceleration, common complaint on this generation",
+        "coolant_capacity": "7.6 quarts, Nissan Long Life Coolant blue",
+        "battery_spec": "Group 35, 500 CCA",
+        "transmission_fluid": "CVT, Nissan NS-3 fluid only, do not substitute"
+      }
+    }
+  ]
+}

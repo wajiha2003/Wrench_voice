@@ -1,0 +1,18 @@
+{
+  "name": "wrenchvoice-opensource",
+  "version": "0.1.0",
+  "description": "Hands-free voice agent for auto repair technicians — powered by an open-source LLM (Ollama/Groq/etc.) via environment-configured endpoint, no hardcoded keys.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
